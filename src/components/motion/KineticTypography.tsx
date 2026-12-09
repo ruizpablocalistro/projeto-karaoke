@@ -261,7 +261,7 @@ export function ScrollTypingText({ text, className }: ScrollTypingTextProps) {
           visibleCount >= text.length && "opacity-0"
         )}
       />
-      <span aria-hidden="true" className="text-white/15">
+      <span aria-hidden="true" className="typing-ghost text-white/15">
         {text.slice(visibleCount)}
       </span>
     </div>

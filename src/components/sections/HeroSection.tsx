@@ -38,7 +38,7 @@ export function HeroSection({
     <section
       id="inicio"
       ref={heroRef}
-      className="relative flex min-h-screen w-full items-center overflow-hidden bg-black pt-28 pb-16 sm:pt-32"
+      className="photo-surface relative flex min-h-screen w-full items-center overflow-hidden bg-black pt-28 pb-16 sm:pt-32"
     >
       {/* Parallax Cinematic Stage Background */}
       <motion.div

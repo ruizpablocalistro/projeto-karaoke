@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Sora } from "next/font/google";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
 /**
@@ -155,17 +156,35 @@ export default function RootLayout({
       "Experiências que unem entretenimento, desenvolvimento humano, alegria e longevidade ativa.",
   };
 
+  const themeInitScript = `
+    (function() {
+      try {
+        var t = localStorage.getItem('kl_theme');
+        var mode = t === 'light' ? 'light' : 'dark';
+        var r = document.documentElement;
+        r.classList.remove('dark', 'light');
+        r.classList.add(mode);
+        r.setAttribute('data-theme', mode);
+        r.style.colorScheme = mode;
+      } catch (e) {}
+    })();
+  `;
+
   return (
     <html
       lang="pt-BR"
+      suppressHydrationWarning
       className={`${clashDisplay.variable} ${sora.variable} ${generalSans.variable} dark`}
     >
-      <body className="min-h-screen bg-black font-sans text-white antialiased selection:bg-[#FFC400]/30 selection:text-white">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-screen bg-black font-sans text-white antialiased transition-colors duration-300 selection:bg-[#FFC400]/30">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { cn } from "@/lib/utils";
 
 /**
@@ -10,25 +11,21 @@ import { cn } from "@/lib/utils";
  *
  * IMPORTANTE:
  * Este componente exibe exclusivamente a arte oficial da marca, sem recriações
- * ou modificações vetoriais. Para atualizar ou trocar o arquivo da logo no futuro
- * (SVG, PNG, WEBP ou JPG), basta substituir o arquivo em `/public/images/` e
- * atualizar a constante `OFFICIAL_LOGO_SRC` abaixo ou passar `src` via prop.
+ * ou modificações vetoriais. Compatível com SVG, PNG, WEBP e JPG.
+ * No Modo Claro, aplica uma moldura escura refinada para preservar 100% do
+ * contraste e da fidelidade da arte original.
  */
 export const OFFICIAL_LOGO_SRC = "/images/logo-oficial.jpg";
 
 export interface LogoProps {
-  /** Caminho customizado (compatível com .svg, .png, .webp, .jpg) */
   src?: string;
-  /** Texto alternativo acessível */
   alt?: string;
-  /** Tamanhos pré-definidos equilibrados para Navbar, Hero e Footer */
   size?: "sm" | "md" | "lg" | "xl";
-  /** Envolve a logo em link para o topo da página */
   asLink?: boolean;
-  /** Prioridade de carregamento LCP (Next/Image) */
   priority?: boolean;
-  /** Efeito sutil de brilho de palco ao redor da logo */
   withGlow?: boolean;
+  /** Quando true, indica que a logo está sobre uma área escura/fotográfica */
+  onDarkSurface?: boolean;
   className?: string;
 }
 
@@ -46,47 +43,56 @@ export function Logo({
   asLink = true,
   priority = false,
   withGlow = true,
+  onDarkSurface = false,
   className,
 }: LogoProps) {
+  const { theme } = useTheme();
   const isSvg = src.toLowerCase().endsWith(".svg");
+  const needsLightBadge = theme === "light" && !onDarkSurface && !isSvg;
 
   const logoVisual = (
     <span
       className={cn(
-        "group relative inline-flex items-center justify-center select-none",
-        SIZE_CLASSES[size],
+        "group relative inline-flex items-center justify-center select-none transition-all duration-300",
+        needsLightBadge
+          ? "rounded-2xl bg-[#070707] px-3 py-1.5 ring-1 ring-[#FFC400]/45 shadow-[0_8px_24px_rgba(15,23,42,0.16)]"
+          : "",
         className
       )}
     >
-      {withGlow && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-2 rounded-2xl opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-70"
-          style={{
-            background:
-              "radial-gradient(circle at 30% 50%, rgba(0, 229, 255, 0.32), transparent 60%), radial-gradient(circle at 75% 50%, rgba(255, 196, 0, 0.34), transparent 60%)",
-          }}
-        />
-      )}
+      <span className={cn("relative inline-flex items-center justify-center", SIZE_CLASSES[size])}>
+        {withGlow && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-2 rounded-2xl opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-70"
+            style={{
+              background:
+                "radial-gradient(circle at 30% 50%, rgba(0, 229, 255, 0.32), transparent 60%), radial-gradient(circle at 75% 50%, rgba(255, 196, 0, 0.34), transparent 60%)",
+            }}
+          />
+        )}
 
-      {isSvg ? (
-        /* Renderização direta preservando nitidez infinita caso seja substituída por .svg */
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt={alt}
-          className="relative z-10 h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-        />
-      ) : (
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          priority={priority}
-          sizes="(max-width: 640px) 180px, (max-width: 1024px) 260px, 368px"
-          className="relative z-10 object-contain mix-blend-lighten transition-transform duration-300 group-hover:scale-[1.03]"
-        />
-      )}
+        {isSvg ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            alt={alt}
+            className="relative z-10 h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            priority={priority}
+            sizes="(max-width: 640px) 180px, (max-width: 1024px) 260px, 368px"
+            className={cn(
+              "relative z-10 object-contain transition-transform duration-300 group-hover:scale-[1.03]",
+              !needsLightBadge && "mix-blend-lighten"
+            )}
+          />
+        )}
+      </span>
     </span>
   );
 

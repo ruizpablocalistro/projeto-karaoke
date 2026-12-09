@@ -128,7 +128,7 @@ export function CinemaSection({ videos }: CinemaSectionProps) {
               </div>
 
               {/* 16:9 Theater Canvas (Lite Facade -> Instant YouTube Embed on Play) */}
-              <div className="relative aspect-video w-full bg-black">
+              <div className="photo-surface relative aspect-video w-full bg-black">
                 {isPlaying ? (
                   <iframe
                     src={`https://www.youtube.com/embed/${currentVideoId}?autoplay=1&rel=0&modestbranding=1`}
@@ -201,7 +201,7 @@ export function CinemaSection({ videos }: CinemaSectionProps) {
                     : "border-white/10 bg-[#0D0D0D]/80 hover:border-[#00E5FF]/45 hover:bg-[#0A1114]"
                 )}
               >
-                <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-xl border border-white/10">
+                <div className="photo-surface relative h-20 w-32 shrink-0 overflow-hidden rounded-xl border border-white/10">
                   <Image
                     src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
                     alt={video.title}

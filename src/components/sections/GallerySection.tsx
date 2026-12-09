@@ -83,7 +83,7 @@ export function GallerySection({ photos = GALLERY_PHOTOS }: GallerySectionProps)
                 type="button"
                 onClick={() => setSelectedIndex(index)}
                 aria-label={`Ampliar foto: ${photo.caption}`}
-                className="group relative block w-full overflow-hidden rounded-3xl border border-white/10 bg-[#0D0D0D] text-left transition-all duration-500 hover:border-[#FFC400]/50 hover:shadow-[0_24px_60px_-20px_rgba(255,196,0,0.28)] cursor-pointer"
+                className="photo-surface group relative block w-full overflow-hidden rounded-3xl border border-white/10 bg-[#0D0D0D] text-left transition-all duration-500 hover:border-[#FFC400]/50 hover:shadow-[0_24px_60px_-20px_rgba(255,196,0,0.28)] cursor-pointer"
               >
                 <div
                   className={cn(
@@ -146,7 +146,7 @@ export function GallerySection({ photos = GALLERY_PHOTOS }: GallerySectionProps)
               exit={{ scale: 0.92, opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-[#080808] shadow-[0_0_80px_rgba(255,196,0,0.2)]"
+              className="photo-surface relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-[#080808] shadow-[0_0_80px_rgba(255,196,0,0.2)]"
             >
               <button
                 type="button"

@@ -26,6 +26,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -184,7 +185,7 @@ export function CloudMusicDashboard() {
   // Loading state
   if (!auth) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-black text-white">
+      <div className="flex min-h-screen items-center justify-center bg-[#040404] text-white">
         <div className="flex items-center gap-3 text-sm text-[#E2E2E2]/80">
           <Loader2 className="h-5 w-5 animate-spin text-[#FFC400]" />
           Carregando CloudMusic...
@@ -196,7 +197,10 @@ export function CloudMusicDashboard() {
   // Login Screen
   if (!auth.authenticated) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black px-4 py-12">
+      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#040404] px-4 py-12">
+        <div className="fixed right-5 top-5 z-30">
+          <ThemeToggle showLabel />
+        </div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full blur-[140px]"
@@ -413,7 +417,7 @@ export function CloudMusicDashboard() {
   return (
     <div className="min-h-screen bg-[#040404] text-white pb-20">
       {/* Sticky Top Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-black/90 backdrop-blur-xl">
+      <header className="cloudmusic-header sticky top-0 z-40 border-b border-white/10 bg-black/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FFC400] via-[#FFD700] to-[#00E5FF] text-black shadow-[0_0_24px_rgba(255,196,0,0.35)]">
@@ -452,6 +456,8 @@ export function CloudMusicDashboard() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <ThemeToggle showLabel />
+
             <Button asChild variant="outline" size="sm">
               <Link href="/" target="_blank">
                 Ver Site
@@ -499,7 +505,7 @@ export function CloudMusicDashboard() {
         <div
           role="status"
           className={cn(
-            "fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border px-5 py-3.5 text-sm font-medium shadow-2xl backdrop-blur-xl",
+            "photo-surface fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border px-5 py-3.5 text-sm font-medium shadow-2xl backdrop-blur-xl",
             toast.type === "success"
               ? "border-[#00E5FF]/45 bg-[#07151A]/95 text-white"
               : "border-red-500/45 bg-[#1B0909]/95 text-red-200"

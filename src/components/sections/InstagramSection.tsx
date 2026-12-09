@@ -104,7 +104,7 @@ export function InstagramSection({
                   href={post.url || links.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#111111] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#00E5FF]/55 hover:shadow-[0_20px_50px_-20px_rgba(0,229,255,0.3)]"
+                  className="photo-surface group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#111111] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#00E5FF]/55 hover:shadow-[0_20px_50px_-20px_rgba(0,229,255,0.3)]"
                 >
                   <Image
                     src={post.image}

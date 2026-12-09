@@ -107,17 +107,17 @@ export function SponsorsMarquee({ sponsors }: SponsorsMarqueeProps) {
       <div className="marquee-wrapper relative w-full overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-20 bg-gradient-to-r from-[#060606] via-[#060606]/90 to-transparent sm:w-40"
+          className="marquee-fade-left pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-20 bg-gradient-to-r from-[#060606] via-[#060606]/90 to-transparent sm:w-40"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-20 bg-gradient-to-l from-[#060606] via-[#060606]/90 to-transparent sm:w-40"
+          className="marquee-fade-right pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-20 bg-gradient-to-l from-[#060606] via-[#060606]/90 to-transparent sm:w-40"
         />
 
         <div className="animate-marquee flex items-center gap-5 py-2 sm:gap-7">
           {track.map((sponsor, index) => {
             const cardClasses = cn(
-              "group relative flex h-20 min-w-[235px] shrink-0 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#0D0D0D]/80 px-7 transition-all duration-300",
+              "sponsor-card group relative flex h-20 min-w-[235px] shrink-0 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#0D0D0D]/80 px-7 transition-all duration-300",
               sponsor.accent === "gold" &&
                 "hover:border-[#FFC400]/50 hover:bg-[#13110A] hover:shadow-[0_0_28px_rgba(255,196,0,0.2)]",
               sponsor.accent === "cyan" &&
@@ -127,7 +127,7 @@ export function SponsorsMarquee({ sponsors }: SponsorsMarqueeProps) {
             );
 
             const contentNode = (
-              <div className="opacity-85 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100">
+              <div className="sponsor-svg-wrap opacity-85 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100">
                 {renderSponsorVisual(sponsor)}
               </div>
             );

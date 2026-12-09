@@ -25,7 +25,7 @@ export function VideoModal({
 }: VideoModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-5xl border-white/15 bg-[#060606] p-3 sm:p-5">
+      <DialogContent className="photo-surface max-w-5xl border-white/15 bg-[#060606] p-3 sm:p-5">
         <div className="mb-3 pr-10">
           <DialogTitle className="font-[family-name:var(--font-display)] text-lg font-bold text-white sm:text-xl">
             {title}

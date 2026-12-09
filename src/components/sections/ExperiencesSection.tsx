@@ -144,7 +144,7 @@ export function ExperiencesSection({
 
         {/* Full-Width Festival Feature Banner — Clash Display Grande Chamada */}
         <BlurFocusReveal delay={0.18} className="mt-12">
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/12 bg-[#080808]">
+          <div className="photo-surface relative overflow-hidden rounded-[2rem] border border-white/12 bg-[#080808]">
             <div className="absolute inset-0">
               <Image
                 src={bannerImage}

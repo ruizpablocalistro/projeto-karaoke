@@ -37,7 +37,7 @@ export function WhatsAppButton({
         whileTap={{ scale: 0.95 }}
         className="group relative flex items-center"
       >
-        <span className="pointer-events-none mr-3 hidden rounded-full border border-[#FFC400]/35 bg-[#080808]/95 px-4 py-2 text-xs font-semibold tracking-wide text-white opacity-0 shadow-[0_8px_30px_rgba(0,0,0,0.75)] backdrop-blur-xl transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 translate-x-2 sm:inline-flex sm:items-center sm:gap-2">
+        <span className="glass-panel pointer-events-none mr-3 hidden rounded-full px-4 py-2 text-xs font-semibold tracking-wide text-white opacity-0 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 translate-x-2 sm:inline-flex sm:items-center sm:gap-2">
           <span className="h-2 w-2 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]" />
           Fale no WhatsApp
         </span>
