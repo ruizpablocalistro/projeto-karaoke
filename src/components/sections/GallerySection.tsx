@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { GALLERY_PHOTOS } from "@/data/site-data";
+import type { GalleryPhotoItem } from "@/types/cms";
 import { ScaleSection } from "@/components/motion/ScaleSection";
 import { BlurFocusReveal } from "@/components/motion/BlurFocusReveal";
 import {
@@ -13,22 +14,23 @@ import {
 } from "@/components/motion/KineticTypography";
 import { cn } from "@/lib/utils";
 
-export function GallerySection() {
+interface GallerySectionProps {
+  photos?: GalleryPhotoItem[];
+}
+
+export function GallerySection({ photos = GALLERY_PHOTOS }: GallerySectionProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const items = photos.length > 0 ? photos : GALLERY_PHOTOS;
 
   const handleNext = useCallback(() => {
-    setSelectedIndex((prev) =>
-      prev === null ? null : (prev + 1) % GALLERY_PHOTOS.length
-    );
-  }, []);
+    setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
+  }, [items.length]);
 
   const handlePrev = useCallback(() => {
     setSelectedIndex((prev) =>
-      prev === null
-        ? null
-        : (prev - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length
+      prev === null ? null : (prev - 1 + items.length) % items.length
     );
-  }, []);
+  }, [items.length]);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -41,8 +43,7 @@ export function GallerySection() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedIndex, handleNext, handlePrev]);
 
-  const activePhoto =
-    selectedIndex !== null ? GALLERY_PHOTOS[selectedIndex] : null;
+  const activePhoto = selectedIndex !== null ? items[selectedIndex] : null;
 
   return (
     <ScaleSection
@@ -72,7 +73,7 @@ export function GallerySection() {
 
         {/* Responsive Masonry Layout */}
         <div className="mt-14 columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
-          {GALLERY_PHOTOS.map((photo, index) => (
+          {items.map((photo, index) => (
             <BlurFocusReveal
               key={photo.id}
               delay={index * 0.06}

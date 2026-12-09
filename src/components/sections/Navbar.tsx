@@ -11,9 +11,10 @@ import { cn } from "@/lib/utils";
 
 interface NavbarProps {
   onOpenTrailer: () => void;
+  logoSrc?: string;
 }
 
-export function Navbar({ onOpenTrailer }: NavbarProps) {
+export function Navbar({ onOpenTrailer, logoSrc }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -41,7 +42,7 @@ export function Navbar({ onOpenTrailer }: NavbarProps) {
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Logo size="md" priority />
+        <Logo size="md" priority src={logoSrc} />
 
         {/* Desktop Nav */}
         <nav

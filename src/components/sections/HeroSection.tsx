@@ -15,9 +15,13 @@ import { InteractiveMusicalHeadline } from "@/components/motion/FloatingMusicNot
 
 interface HeroSectionProps {
   onWatchTrailer: () => void;
+  heroBackground?: string;
 }
 
-export function HeroSection({ onWatchTrailer }: HeroSectionProps) {
+export function HeroSection({
+  onWatchTrailer,
+  heroBackground = "/images/hero-stage.jpg",
+}: HeroSectionProps) {
   const heroRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -43,7 +47,7 @@ export function HeroSection({ onWatchTrailer }: HeroSectionProps) {
         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
       >
         <Image
-          src="/images/hero-stage.jpg"
+          src={heroBackground}
           alt=""
           fill
           priority

@@ -351,6 +351,7 @@ export interface InstagramPost {
   caption: string;
   likes: string;
   tag: string;
+  url?: string;
 }
 
 export const INSTAGRAM_POSTS: InstagramPost[] = [

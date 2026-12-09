@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ExternalLink, Film, Play } from "lucide-react";
 import { VIDEOS } from "@/data/site-data";
+import { extractYouTubeId, type VideosData } from "@/types/cms";
 import { YouTubeIcon } from "@/components/brand/SocialIcons";
 import { ScaleSection } from "@/components/motion/ScaleSection";
 import { BlurFocusReveal } from "@/components/motion/BlurFocusReveal";
@@ -17,12 +18,18 @@ import { cn } from "@/lib/utils";
 
 type VideoKey = "trailer" | "fullFilm";
 
-export function CinemaSection() {
+interface CinemaSectionProps {
+  videos?: VideosData;
+}
+
+export function CinemaSection({ videos }: CinemaSectionProps) {
   const [activeTab, setActiveTab] = useState<VideoKey>("trailer");
   const [playingId, setPlayingId] = useState<string | null>(null);
 
-  const currentVideo = VIDEOS[activeTab];
-  const isPlaying = playingId === currentVideo.id;
+  const sourceVideos: VideosData = videos || VIDEOS;
+  const currentVideo = sourceVideos[activeTab];
+  const currentVideoId = extractYouTubeId(currentVideo.url);
+  const isPlaying = playingId === currentVideoId;
 
   const handleSwitch = (tab: VideoKey) => {
     setActiveTab(tab);
@@ -124,7 +131,7 @@ export function CinemaSection() {
               <div className="relative aspect-video w-full bg-black">
                 {isPlaying ? (
                   <iframe
-                    src={`https://www.youtube.com/embed/${currentVideo.id}?autoplay=1&rel=0&modestbranding=1`}
+                    src={`https://www.youtube.com/embed/${currentVideoId}?autoplay=1&rel=0&modestbranding=1`}
                     title={currentVideo.title}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
@@ -133,12 +140,12 @@ export function CinemaSection() {
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setPlayingId(currentVideo.id)}
+                    onClick={() => setPlayingId(currentVideoId)}
                     aria-label={`Reproduzir ${currentVideo.title}`}
                     className="group relative block h-full w-full overflow-hidden text-left cursor-pointer"
                   >
                     <Image
-                      src={`https://i.ytimg.com/vi/${currentVideo.id}/hqdefault.jpg`}
+                      src={`https://i.ytimg.com/vi/${currentVideoId}/hqdefault.jpg`}
                       alt={currentVideo.title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 1024px"
@@ -176,7 +183,8 @@ export function CinemaSection() {
         {/* Dual Quick-Access Cards below Main Theater */}
         <div className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2">
           {(["trailer", "fullFilm"] as const).map((key) => {
-            const video = VIDEOS[key];
+            const video = sourceVideos[key];
+            const videoId = extractYouTubeId(video.url);
             const isSelected = activeTab === key;
             return (
               <button
@@ -184,7 +192,7 @@ export function CinemaSection() {
                 type="button"
                 onClick={() => {
                   setActiveTab(key);
-                  setPlayingId(video.id);
+                  setPlayingId(videoId);
                 }}
                 className={cn(
                   "group flex items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-300 cursor-pointer",
@@ -195,7 +203,7 @@ export function CinemaSection() {
               >
                 <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-xl border border-white/10">
                   <Image
-                    src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                    src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
                     alt={video.title}
                     fill
                     sizes="128px"

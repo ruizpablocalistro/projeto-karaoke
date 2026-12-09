@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { MotionConfig } from "framer-motion";
-import { VIDEOS } from "@/data/site-data";
+import { extractYouTubeId, type SiteContent } from "@/types/cms";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { Navbar } from "@/components/sections/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -19,8 +19,13 @@ import { Footer } from "@/components/sections/Footer";
 import { VideoModal } from "@/components/sections/VideoModal";
 import { WhatsAppButton } from "@/components/sections/WhatsAppButton";
 
-export function HomeExperience() {
+interface HomeExperienceProps {
+  content: SiteContent;
+}
+
+export function HomeExperience({ content }: HomeExperienceProps) {
   const [trailerOpen, setTrailerOpen] = useState(false);
+  const trailerId = extractYouTubeId(content.videos.trailer.url);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -33,30 +38,46 @@ export function HomeExperience() {
       </a>
 
       <ScrollProgress />
-      <Navbar onOpenTrailer={() => setTrailerOpen(true)} />
+      <Navbar
+        onOpenTrailer={() => setTrailerOpen(true)}
+        logoSrc={content.media.officialLogo}
+      />
 
       <main id="conteudo-principal" className="relative bg-black">
-        <HeroSection onWatchTrailer={() => setTrailerOpen(true)} />
-        <SponsorsMarquee />
+        <HeroSection
+          onWatchTrailer={() => setTrailerOpen(true)}
+          heroBackground={content.media.heroBackground}
+        />
+        <SponsorsMarquee sponsors={content.sponsors} />
         <AboutSection />
         <ImpactNumbersSection />
-        <ExperiencesSection />
-        <CinemaSection />
-        <GallerySection />
-        <TestimonialsSection />
-        <InstagramSection />
-        <ContactSection />
+        <ExperiencesSection bannerImage={content.media.experienceBanner} />
+        <CinemaSection videos={content.videos} />
+        <GallerySection photos={content.gallery} />
+        <TestimonialsSection testimonials={content.testimonials} />
+        <InstagramSection
+          posts={content.instagramPosts}
+          socialLinks={content.socialLinks}
+        />
+        <ContactSection socialLinks={content.socialLinks} />
       </main>
 
-      <Footer />
-      <WhatsAppButton />
+      <Footer
+        socialLinks={content.socialLinks}
+        fullFilmUrl={content.videos.fullFilm.url}
+        logoSrc={content.media.officialLogo}
+      />
+      <WhatsAppButton
+        whatsappNumber={content.socialLinks.whatsappNumber}
+        whatsappMessage={content.socialLinks.whatsappMessage}
+      />
 
       <VideoModal
         open={trailerOpen}
         onOpenChange={setTrailerOpen}
-        videoId={VIDEOS.trailer.id}
-        title={VIDEOS.trailer.title}
-        description={VIDEOS.trailer.description}
+        videoId={trailerId}
+        title={content.videos.trailer.title}
+        description={content.videos.trailer.description}
       />
     </MotionConfig>
   );

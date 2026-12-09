@@ -3,17 +3,30 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { SOCIAL_LINKS } from "@/data/site-data";
+import { buildWhatsAppUrl } from "@/types/cms";
+
+interface WhatsAppButtonProps {
+  whatsappNumber?: string;
+  whatsappMessage?: string;
+}
 
 /**
  * Botão Flutuante Pulsante do WhatsApp nas cores oficiais do site
  * (Amarelo Ouro #FFC400 / #FFD700 + Azul Neon #00E5FF + Preto #000000).
  */
-export function WhatsAppButton() {
+export function WhatsAppButton({
+  whatsappNumber,
+  whatsappMessage,
+}: WhatsAppButtonProps) {
+  const href = whatsappNumber
+    ? buildWhatsAppUrl(whatsappNumber, whatsappMessage || "")
+    : SOCIAL_LINKS.whatsapp;
+
   return (
     <div className="fixed bottom-6 right-5 z-50 flex items-center gap-3 sm:bottom-8 sm:right-7">
       {/* Desktop Hover Pill */}
       <motion.a
-        href={SOCIAL_LINKS.whatsapp}
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar pelo WhatsApp com o Karaokê da Longevidade"

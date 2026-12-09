@@ -11,6 +11,7 @@ import {
   Send,
 } from "lucide-react";
 import { SOCIAL_LINKS } from "@/data/site-data";
+import type { SocialLinksData } from "@/types/cms";
 import { FacebookIcon, InstagramIcon } from "@/components/brand/SocialIcons";
 import { formatBrazilianPhone } from "@/lib/utils";
 import { ScaleSection } from "@/components/motion/ScaleSection";
@@ -38,7 +39,12 @@ interface FormErrors {
   message?: string;
 }
 
-export function ContactSection() {
+interface ContactSectionProps {
+  socialLinks?: SocialLinksData;
+}
+
+export function ContactSection({ socialLinks }: ContactSectionProps) {
+  const links = socialLinks || SOCIAL_LINKS;
   const [form, setForm] = useState<FormData>({
     name: "",
     email: "",
@@ -133,7 +139,7 @@ export function ContactSection() {
 
             <div className="mt-9 space-y-4">
               <a
-                href={`mailto:${SOCIAL_LINKS.email}`}
+                href={`mailto:${links.email}`}
                 className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#111111]/85 p-4 transition-all hover:border-[#FFC400]/45"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFC400]/12 text-[#FFC400]">
@@ -144,7 +150,7 @@ export function ContactSection() {
                     E-mail Oficial
                   </p>
                   <p className="text-sm font-semibold text-white">
-                    {SOCIAL_LINKS.email}
+                    {links.email}
                   </p>
                 </div>
               </a>
@@ -158,13 +164,13 @@ export function ContactSection() {
                     Atendimento &amp; Parcerias
                   </p>
                   <p className="text-sm font-semibold text-white">
-                    {SOCIAL_LINKS.phoneDisplay}
+                    {links.phoneDisplay}
                   </p>
                 </div>
               </div>
 
               <a
-                href={SOCIAL_LINKS.instagram}
+                href={links.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#111111]/85 p-4 transition-all hover:border-[#00E5FF]/45"
@@ -177,13 +183,13 @@ export function ContactSection() {
                     Instagram Oficial
                   </p>
                   <p className="text-sm font-semibold text-[#00E5FF]">
-                    {SOCIAL_LINKS.instagramHandle}
+                    {links.instagramHandle}
                   </p>
                 </div>
               </a>
 
               <a
-                href={SOCIAL_LINKS.facebook}
+                href={links.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#111111]/85 p-4 transition-all hover:border-[#FFC400]/45"
@@ -196,7 +202,7 @@ export function ContactSection() {
                     Facebook Oficial
                   </p>
                   <p className="text-sm font-semibold text-white">
-                    {SOCIAL_LINKS.facebookHandle}
+                    {links.facebookHandle}
                   </p>
                 </div>
               </a>
@@ -210,7 +216,7 @@ export function ContactSection() {
                     Abrangência
                   </p>
                   <p className="text-sm font-semibold text-white">
-                    {SOCIAL_LINKS.location}
+                    {links.location}
                   </p>
                 </div>
               </div>

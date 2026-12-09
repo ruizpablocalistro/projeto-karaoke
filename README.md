@@ -1,6 +1,6 @@
-# Karaokê da Longevidade — Site Oficial
+# Karaokê da Longevidade — Site Oficial + Painel CloudMusic
 
-Experiência digital interativa desenvolvida em **Next.js 15**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **GSAP**, **Embla Carousel**, **Radix UI / Shadcn** e **Lucide Icons**.
+Experiência digital interativa desenvolvida em **Next.js 15**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **GSAP**, **Embla Carousel**, **Radix UI / Shadcn**, **Lucide Icons** e **Vercel Blob** (para o painel **CloudMusic** sem banco de dados).
 
 ## Como rodar localmente
 
@@ -9,21 +9,16 @@ npm install
 npm run dev
 ```
 
-Acesse [http://localhost:3000](http://localhost:3000).
+- Site principal: [http://localhost:3000](http://localhost:3000)
+- Painel **CloudMusic**: [http://localhost:3000/cloudmusic](http://localhost:3000/cloudmusic) *(ou `/admin`)*
+- Senha padrão local (caso `CLOUDMUSIC_PASSWORD` não esteja definida): `cloudmusic2026`
 
-## Build de produção e deploy na Vercel
+## Configurar CloudMusic na Vercel (Vercel Blob — Sem Banco de Dados)
 
-```bash
-npm run build
-npm run start
-```
+1. No painel do seu projeto na **Vercel**, acesse **Storage → Create Database → Blob** e conecte ao projeto (a Vercel cria automaticamente `BLOB_READ_WRITE_TOKEN`).
+2. Em **Settings → Environment Variables**, adicione:
+   - `CLOUDMUSIC_PASSWORD` = sua senha secreta de acesso ao painel **CloudMusic**.
+   - *(Opcional)* `NEXT_PUBLIC_SITE_URL` = domínio oficial do site.
+3. Faça um **Redeploy** e acesse `https://seu-dominio/cloudmusic`.
 
-O projeto está 100% preparado para deploy direto na **Vercel** (App Router, `robots.ts`, `sitemap.ts`, imagens otimizadas e rota de API `/api/contact`).
-
-## Como atualizar ou substituir a Logo Oficial
-
-O componente dedicado `src/components/brand/Logo.tsx` preserva a arte oficial da marca sem recriações e suporta **SVG, PNG, WEBP e JPG**.
-
-Para atualizar futuramente:
-1. Coloque o novo arquivo em `public/images/` (ex.: `logo-oficial.svg` ou `logo-oficial.png`).
-2. Atualize a constante `OFFICIAL_LOGO_SRC` em `src/components/brand/Logo.tsx`.
+Todas as edições de **Patrocinadores (nome + logo)**, **Depoimentos**, **Galeria**, **Imagens do Site**, **Instagram**, **WhatsApp** e **Vídeos do YouTube** ficam salvas no **Vercel Blob** e atualizam o site em tempo real.

@@ -6,6 +6,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { TESTIMONIALS } from "@/data/site-data";
+import type { TestimonialItem } from "@/types/cms";
 import { ScaleSection } from "@/components/motion/ScaleSection";
 import { BlurFocusReveal } from "@/components/motion/BlurFocusReveal";
 import {
@@ -14,7 +15,14 @@ import {
 } from "@/components/motion/KineticTypography";
 import { cn } from "@/lib/utils";
 
-export function TestimonialsSection() {
+interface TestimonialsSectionProps {
+  testimonials?: TestimonialItem[];
+}
+
+export function TestimonialsSection({
+  testimonials = TESTIMONIALS,
+}: TestimonialsSectionProps) {
+  const items = testimonials.length > 0 ? testimonials : TESTIMONIALS;
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
       loop: true,
@@ -98,7 +106,7 @@ export function TestimonialsSection() {
           aria-label="Depoimentos de participantes"
         >
           <div className="-ml-6 flex">
-            {TESTIMONIALS.map((item) => (
+            {items.map((item) => (
               <div
                 key={item.id}
                 className="min-w-0 flex-[0_0_100%] pl-6 md:flex-[0_0_50%] lg:flex-[0_0_33.3333%]"
@@ -161,7 +169,7 @@ export function TestimonialsSection() {
           role="tablist"
           aria-label="Selecionar slide de depoimento"
         >
-          {TESTIMONIALS.map((item, idx) => (
+          {items.map((item, idx) => (
             <button
               key={item.id}
               type="button"

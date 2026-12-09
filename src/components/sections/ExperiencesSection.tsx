@@ -32,7 +32,13 @@ const ICON_MAP: Record<ExperienceItem["iconName"], React.ElementType> = {
   Users,
 };
 
-export function ExperiencesSection() {
+interface ExperiencesSectionProps {
+  bannerImage?: string;
+}
+
+export function ExperiencesSection({
+  bannerImage = "/images/experience-stage.jpg",
+}: ExperiencesSectionProps) {
   return (
     <ScaleSection
       id="experiencias"
@@ -141,7 +147,7 @@ export function ExperiencesSection() {
           <div className="relative overflow-hidden rounded-[2rem] border border-white/12 bg-[#080808]">
             <div className="absolute inset-0">
               <Image
-                src="/images/experience-stage.jpg"
+                src={bannerImage}
                 alt="Palco iluminado do festival Karaokê da Longevidade com plateia celebrando"
                 fill
                 sizes="(max-width: 1280px) 100vw, 1280px"

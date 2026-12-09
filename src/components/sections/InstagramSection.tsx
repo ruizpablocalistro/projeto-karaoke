@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { ArrowUpRight, Heart } from "lucide-react";
 import { INSTAGRAM_POSTS, SOCIAL_LINKS } from "@/data/site-data";
+import type { InstagramPostItem, SocialLinksData } from "@/types/cms";
 import { FacebookIcon, InstagramIcon } from "@/components/brand/SocialIcons";
 import { ScaleSection } from "@/components/motion/ScaleSection";
 import { BlurFocusReveal } from "@/components/motion/BlurFocusReveal";
@@ -14,7 +15,17 @@ import {
   WordReveal,
 } from "@/components/motion/KineticTypography";
 
-export function InstagramSection() {
+interface InstagramSectionProps {
+  posts?: InstagramPostItem[];
+  socialLinks?: SocialLinksData;
+}
+
+export function InstagramSection({
+  posts = INSTAGRAM_POSTS,
+  socialLinks,
+}: InstagramSectionProps) {
+  const links = socialLinks || SOCIAL_LINKS;
+  const feedPosts = posts.length > 0 ? posts : INSTAGRAM_POSTS;
   return (
     <ScaleSection
       id="instagram"
@@ -40,7 +51,7 @@ export function InstagramSection() {
             <BlurFocusReveal className="max-w-2xl">
               <div className="font-sora inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-xs font-semibold tracking-[0.16em] text-[#00E5FF]">
                 <InstagramIcon size={18} />
-                {SOCIAL_LINKS.instagramHandle}
+                {links.instagramHandle}
               </div>
               <h2 className="type-section-title mt-5 text-white">
                 <WordReveal text="Acompanhe os bastidores e" />{" "}
@@ -58,12 +69,12 @@ export function InstagramSection() {
               <MagneticButton>
                 <Button asChild variant="gold" size="lg" className="shrink-0">
                   <a
-                    href={SOCIAL_LINKS.instagram}
+                    href={links.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <InstagramIcon size={20} />
-                    Seguir {SOCIAL_LINKS.instagramHandle}
+                    Seguir {links.instagramHandle}
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </Button>
@@ -72,7 +83,7 @@ export function InstagramSection() {
               <MagneticButton>
                 <Button asChild variant="outline" size="lg" className="shrink-0 px-5">
                   <a
-                    href={SOCIAL_LINKS.facebook}
+                    href={links.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -85,12 +96,12 @@ export function InstagramSection() {
             </div>
           </div>
 
-          {/* 4-Card Visual Feed Grid */}
+          {/* Visual Feed Grid */}
           <div className="relative z-10 mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {INSTAGRAM_POSTS.map((post, idx) => (
+            {feedPosts.map((post, idx) => (
               <BlurFocusReveal key={post.id} delay={idx * 0.06}>
                 <a
-                  href={SOCIAL_LINKS.instagram}
+                  href={post.url || links.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#111111] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#00E5FF]/55 hover:shadow-[0_20px_50px_-20px_rgba(0,229,255,0.3)]"

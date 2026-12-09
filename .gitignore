@@ -27,6 +27,10 @@ yarn-error.log*
 .env*
 !.env.example
 
+# local CloudMusic dev preview data
+.cloudmusic-data/
+public/uploads/
+
 # vercel
 .vercel
 

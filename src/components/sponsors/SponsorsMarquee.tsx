@@ -2,23 +2,85 @@
 
 import React from "react";
 import { SPONSOR_BRANDS } from "./SponsorLogos";
+import type { SponsorItem } from "@/types/cms";
 import { cn } from "@/lib/utils";
 
+interface SponsorsMarqueeProps {
+  sponsors?: SponsorItem[];
+}
+
 /**
- * Faixa de Patrocinadores — Loop Infinito Horizontal
- * - Rolagem automática contínua em GPU (60fps, zero travamentos)
- * - Pausa automaticamente no hover ou focus-within e retoma suavemente
- * - Glow discreto nas cores oficiais (Amarelo, Branco e Azul Neon)
+ * Faixa de Patrocinadores — Loop Infinito Horizontal (Conectada ao CloudMusic)
+ * - Suporta logos personalizadas enviadas via CloudMusic (PNG, SVG, WEBP, JPG)
+ * - Suporta logos vetoriais nativas e badges tipográficos elegantes
+ * - Rolagem contínua 60fps em GPU, pausa no hover/foco e retoma automaticamente
  */
-export function SponsorsMarquee() {
-  const track = [...SPONSOR_BRANDS, ...SPONSOR_BRANDS];
+export function SponsorsMarquee({ sponsors }: SponsorsMarqueeProps) {
+  const builtinMap = new Map(SPONSOR_BRANDS.map((b) => [b.id, b]));
+
+  const activeList: SponsorItem[] =
+    sponsors && sponsors.length > 0
+      ? sponsors.filter((s) => s.active !== false)
+      : SPONSOR_BRANDS.map((b) => ({
+          id: b.id,
+          name: b.name,
+          builtinId: b.id,
+          accent: b.accent,
+          active: true,
+        }));
+
+  if (activeList.length === 0) return null;
+
+  // Garante track comprido o suficiente mesmo quando há poucos patrocinadores cadastrados
+  const baseTrack =
+    activeList.length < 4
+      ? [...activeList, ...activeList, ...activeList]
+      : activeList;
+  const track = [...baseTrack, ...baseTrack];
+
+  const renderSponsorVisual = (sponsor: SponsorItem) => {
+    if (sponsor.logoUrl) {
+      return (
+        <div className="flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={sponsor.logoUrl}
+            alt={sponsor.name}
+            loading="lazy"
+            className="max-h-11 max-w-[170px] object-contain"
+          />
+        </div>
+      );
+    }
+
+    if (sponsor.builtinId && builtinMap.has(sponsor.builtinId)) {
+      return builtinMap.get(sponsor.builtinId)!.renderLogo();
+    }
+
+    return (
+      <div className="flex items-center gap-2.5">
+        <span
+          className={cn(
+            "h-2.5 w-2.5 rounded-full",
+            sponsor.accent === "gold" &&
+              "bg-[#FFC400] shadow-[0_0_10px_#FFC400]",
+            sponsor.accent === "cyan" &&
+              "bg-[#00E5FF] shadow-[0_0_10px_#00E5FF]",
+            sponsor.accent === "white" && "bg-white"
+          )}
+        />
+        <span className="font-sora text-base font-bold tracking-tight text-white">
+          {sponsor.name}
+        </span>
+      </div>
+    );
+  };
 
   return (
     <section
       aria-label="Patrocinadores e Parceiros Institucionais"
       className="relative z-20 border-y border-white/[0.07] bg-[#060606]/95 py-10 sm:py-12"
     >
-      {/* Subtle top and bottom stage reflections */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFC400]/45 to-transparent"
@@ -32,7 +94,7 @@ export function SponsorsMarquee() {
         <div className="mb-7 flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
           <div className="flex items-center gap-3">
             <span className="h-2 w-2 rounded-full bg-[#FFC400] shadow-[0_0_12px_#FFC400]" />
-            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#E2E2E2]/80">
+            <p className="font-sora text-xs font-semibold uppercase tracking-[0.24em] text-[#E2E2E2]/80">
               Quem acredita e impulsiona a longevidade ativa
             </p>
           </div>
@@ -42,7 +104,6 @@ export function SponsorsMarquee() {
         </div>
       </div>
 
-      {/* Marquee Container with edge fade masks */}
       <div className="marquee-wrapper relative w-full overflow-hidden">
         <div
           aria-hidden="true"
@@ -54,25 +115,48 @@ export function SponsorsMarquee() {
         />
 
         <div className="animate-marquee flex items-center gap-5 py-2 sm:gap-7">
-          {track.map((sponsor, index) => (
-            <div
-              key={`${sponsor.id}-${index}`}
-              tabIndex={0}
-              className={cn(
-                "group relative flex h-20 min-w-[235px] shrink-0 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#0D0D0D]/80 px-7 transition-all duration-300",
-                sponsor.accent === "gold" &&
-                  "hover:border-[#FFC400]/50 hover:bg-[#13110A] hover:shadow-[0_0_28px_rgba(255,196,0,0.2)]",
-                sponsor.accent === "cyan" &&
-                  "hover:border-[#00E5FF]/50 hover:bg-[#091216] hover:shadow-[0_0_28px_rgba(0,229,255,0.2)]",
-                sponsor.accent === "white" &&
-                  "hover:border-white/35 hover:bg-[#141414] hover:shadow-[0_0_26px_rgba(255,255,255,0.14)]"
-              )}
-            >
+          {track.map((sponsor, index) => {
+            const cardClasses = cn(
+              "group relative flex h-20 min-w-[235px] shrink-0 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#0D0D0D]/80 px-7 transition-all duration-300",
+              sponsor.accent === "gold" &&
+                "hover:border-[#FFC400]/50 hover:bg-[#13110A] hover:shadow-[0_0_28px_rgba(255,196,0,0.2)]",
+              sponsor.accent === "cyan" &&
+                "hover:border-[#00E5FF]/50 hover:bg-[#091216] hover:shadow-[0_0_28px_rgba(0,229,255,0.2)]",
+              sponsor.accent === "white" &&
+                "hover:border-white/35 hover:bg-[#141414] hover:shadow-[0_0_26px_rgba(255,255,255,0.14)]"
+            );
+
+            const contentNode = (
               <div className="opacity-85 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100">
-                {sponsor.renderLogo()}
+                {renderSponsorVisual(sponsor)}
               </div>
-            </div>
-          ))}
+            );
+
+            if (sponsor.websiteUrl) {
+              return (
+                <a
+                  key={`${sponsor.id}-${index}`}
+                  href={sponsor.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visitar site de ${sponsor.name}`}
+                  className={cardClasses}
+                >
+                  {contentNode}
+                </a>
+              );
+            }
+
+            return (
+              <div
+                key={`${sponsor.id}-${index}`}
+                tabIndex={0}
+                className={cardClasses}
+              >
+                {contentNode}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

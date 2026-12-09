@@ -9,8 +9,20 @@ import {
   YouTubeIcon,
 } from "@/components/brand/SocialIcons";
 import { NAV_LINKS, SOCIAL_LINKS, VIDEOS } from "@/data/site-data";
+import type { SocialLinksData } from "@/types/cms";
 
-export function Footer() {
+interface FooterProps {
+  socialLinks?: SocialLinksData;
+  fullFilmUrl?: string;
+  logoSrc?: string;
+}
+
+export function Footer({
+  socialLinks,
+  fullFilmUrl = VIDEOS.fullFilm.url,
+  logoSrc,
+}: FooterProps) {
+  const links = socialLinks || SOCIAL_LINKS;
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -36,7 +48,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 pb-14 lg:grid-cols-12">
           {/* Brand Column with OFFICIAL LOGO prominently displayed */}
           <div className="lg:col-span-5">
-            <Logo size="lg" />
+            <Logo size="lg" src={logoSrc} />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#E2E2E2]/75">
               A música que conecta gerações e transforma vidas. Experiências
               intergeracionais que unem entretenimento, inclusão, alegria e
@@ -45,7 +57,7 @@ export function Footer() {
 
             <div className="mt-6 flex items-center gap-3">
               <a
-                href={SOCIAL_LINKS.instagram}
+                href={links.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram oficial do Karaokê da Longevidade"
@@ -54,7 +66,7 @@ export function Footer() {
                 <InstagramIcon size={24} />
               </a>
               <a
-                href={SOCIAL_LINKS.facebook}
+                href={links.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook oficial do Karaokê da Longevidade"
@@ -63,7 +75,7 @@ export function Footer() {
                 <FacebookIcon size={24} />
               </a>
               <a
-                href={VIDEOS.fullFilm.url}
+                href={fullFilmUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Assistir Filme Completo no YouTube"
@@ -72,7 +84,7 @@ export function Footer() {
                 <YouTubeIcon size={25} />
               </a>
               <a
-                href={`mailto:${SOCIAL_LINKS.email}`}
+                href={`mailto:${links.email}`}
                 aria-label="Enviar e-mail para o Karaokê da Longevidade"
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-all hover:border-[#FFC400] hover:bg-[#FFC400]/15 hover:text-[#FFC400]"
               >
@@ -109,41 +121,41 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#FFC400]" />
                 <a
-                  href={`mailto:${SOCIAL_LINKS.email}`}
+                  href={`mailto:${links.email}`}
                   className="transition-colors hover:text-white"
                 >
-                  {SOCIAL_LINKS.email}
+                  {links.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#00E5FF]" />
-                <span>{SOCIAL_LINKS.phoneDisplay}</span>
+                <span>{links.phoneDisplay}</span>
               </li>
               <li className="flex items-center gap-3">
                 <InstagramIcon size={18} />
                 <a
-                  href={SOCIAL_LINKS.instagram}
+                  href={links.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-[#00E5FF]"
                 >
-                  {SOCIAL_LINKS.instagramHandle}
+                  {links.instagramHandle}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <FacebookIcon size={18} />
                 <a
-                  href={SOCIAL_LINKS.facebook}
+                  href={links.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-[#FFC400]"
                 >
-                  {SOCIAL_LINKS.facebookHandle}
+                  {links.facebookHandle}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#00E5FF]" />
-                <span>{SOCIAL_LINKS.location}</span>
+                <span>{links.location}</span>
               </li>
             </ul>
           </div>
