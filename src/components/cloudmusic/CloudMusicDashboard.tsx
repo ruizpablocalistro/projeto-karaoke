@@ -415,50 +415,69 @@ export function CloudMusicDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#040404] text-white pb-20">
-      {/* Sticky Top Header */}
+    <div className="min-h-screen bg-[#040404] text-white pb-28 sm:pb-20">
+      {/* Sticky Top Header — 100% Mobile & Desktop Friendly */}
       <header className="cloudmusic-header sticky top-0 z-40 border-b border-white/10 bg-black/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FFC400] via-[#FFD700] to-[#00E5FF] text-black shadow-[0_0_24px_rgba(255,196,0,0.35)]">
-              <Music2 className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2.5">
-                <span className="font-clash text-xl font-semibold tracking-tight text-white">
-                  CloudMusic
-                </span>
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
-                    auth.storageMode === "vercel-blob"
-                      ? "border-[#00E5FF]/40 bg-[#00E5FF]/10 text-[#00E5FF]"
-                      : "border-[#FFC400]/40 bg-[#FFC400]/10 text-[#FFC400]"
-                  )}
-                >
-                  {auth.storageMode === "vercel-blob" ? (
-                    <>
-                      <Cloud className="h-3 w-3" />
-                      Vercel Blob
-                    </>
-                  ) : (
-                    <>
-                      <HardDrive className="h-3 w-3" />
-                      Preview Local
-                    </>
-                  )}
-                </span>
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FFC400] via-[#FFD700] to-[#00E5FF] text-black shadow-[0_0_24px_rgba(255,196,0,0.35)] sm:h-10 sm:w-10">
+                <Music2 className="h-5 w-5" />
               </div>
-              <p className="text-xs text-white/50">
-                Karaokê da Longevidade • Gestor de Conteúdo
-              </p>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-clash text-lg font-semibold tracking-tight text-white sm:text-xl">
+                    CloudMusic
+                  </span>
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
+                      auth.storageMode === "vercel-blob"
+                        ? "border-[#00E5FF]/40 bg-[#00E5FF]/10 text-[#00E5FF]"
+                        : "border-[#FFC400]/40 bg-[#FFC400]/10 text-[#FFC400]"
+                    )}
+                  >
+                    {auth.storageMode === "vercel-blob" ? (
+                      <>
+                        <Cloud className="h-3 w-3" />
+                        Vercel Blob
+                      </>
+                    ) : (
+                      <>
+                        <HardDrive className="h-3 w-3" />
+                        Local
+                      </>
+                    )}
+                  </span>
+                </div>
+                <p className="truncate text-[11px] text-white/50 sm:text-xs">
+                  Karaokê da Longevidade • Gestor
+                </p>
+              </div>
+            </div>
+
+            {/* Mobile compact Theme + Logout on top right */}
+            <div className="flex items-center gap-1.5 sm:hidden">
+              <ThemeToggle />
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={handleLogout}
+                aria-label="Sair do CloudMusic"
+                className="h-9 w-9 text-white/70 hover:text-white"
+              >
+                <LogOut className="h-4 w-4" />
+              </Button>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <ThemeToggle showLabel />
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <div className="hidden sm:block">
+              <ThemeToggle showLabel />
+            </div>
 
-            <Button asChild variant="outline" size="sm">
+            <Button asChild variant="outline" size="sm" className="flex-1 sm:flex-none">
               <Link href="/" target="_blank">
                 Ver Site
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -471,7 +490,7 @@ export function CloudMusicDashboard() {
               size="sm"
               disabled={saving || !dirty}
               onClick={handleSave}
-              className="min-w-[155px] font-sora font-semibold"
+              className="flex-1 font-sora font-semibold sm:min-w-[155px] sm:flex-none"
             >
               {saving ? (
                 <>
@@ -491,7 +510,7 @@ export function CloudMusicDashboard() {
               variant="ghost"
               size="sm"
               onClick={handleLogout}
-              className="text-white/70 hover:text-white"
+              className="hidden text-white/70 hover:text-white sm:inline-flex"
             >
               <LogOut className="h-4 w-4" />
               Sair
@@ -500,23 +519,49 @@ export function CloudMusicDashboard() {
         </div>
       </header>
 
-      {/* Toast Notification */}
+      {/* Toast Notification — Mobile & Desktop safe */}
       {toast && (
         <div
           role="status"
           className={cn(
-            "photo-surface fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border px-5 py-3.5 text-sm font-medium shadow-2xl backdrop-blur-xl",
+            "photo-surface fixed inset-x-4 bottom-4 z-50 flex items-center gap-3 rounded-2xl border px-4 py-3 text-xs font-medium shadow-2xl backdrop-blur-xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:px-5 sm:py-3.5 sm:text-sm",
             toast.type === "success"
               ? "border-[#00E5FF]/45 bg-[#07151A]/95 text-white"
               : "border-red-500/45 bg-[#1B0909]/95 text-red-200"
           )}
         >
           {toast.type === "success" ? (
-            <CheckCircle2 className="h-5 w-5 text-[#00E5FF]" />
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-[#00E5FF]" />
           ) : (
-            <AlertTriangle className="h-5 w-5 text-red-400" />
+            <AlertTriangle className="h-5 w-5 shrink-0 text-red-400" />
           )}
           <span>{toast.message}</span>
+        </div>
+      )}
+
+      {/* Sticky Mobile Floating Save Bar when unsaved changes exist */}
+      {dirty && !toast && (
+        <div className="fixed inset-x-4 bottom-4 z-40 sm:hidden">
+          <Button
+            type="button"
+            variant="gold"
+            size="lg"
+            disabled={saving}
+            onClick={handleSave}
+            className="w-full font-sora font-semibold shadow-[0_12px_36px_rgba(255,196,0,0.45)]"
+          >
+            {saving ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Publicando...
+              </>
+            ) : (
+              <>
+                <Save className="h-4 w-4" />
+                Salvar e Publicar Alterações
+              </>
+            )}
+          </Button>
         </div>
       )}
 
@@ -549,10 +594,10 @@ export function CloudMusicDashboard() {
           </div>
         )}
 
-        {/* Navigation Tabs */}
+        {/* Navigation Tabs — 2x2 grid on Mobile, horizontal row on Tablet/Desktop */}
         <div
           role="tablist"
-          className="mb-8 flex flex-wrap gap-2 rounded-2xl border border-white/10 bg-[#0B0B0B] p-2"
+          className="mb-8 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-[#0B0B0B] p-2 sm:flex sm:flex-wrap"
         >
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -565,18 +610,18 @@ export function CloudMusicDashboard() {
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  "flex items-center gap-2 rounded-xl px-4 py-2.5 font-sora text-xs font-semibold transition-all sm:text-sm cursor-pointer",
+                  "flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 font-sora text-xs font-semibold transition-all sm:justify-start sm:gap-2 sm:px-4 sm:text-sm cursor-pointer",
                   active
                     ? "bg-gradient-to-r from-[#FFC400] to-[#FFD700] text-black shadow-[0_0_24px_rgba(255,196,0,0.3)]"
                     : "text-[#E2E2E2]/75 hover:bg-white/[0.06] hover:text-white"
                 )}
               >
-                <Icon className="h-4 w-4" />
-                <span>{tab.label}</span>
+                <Icon className="h-4 w-4 shrink-0" />
+                <span className="truncate">{tab.label}</span>
                 {typeof tab.count === "number" && (
                   <span
                     className={cn(
-                      "rounded-full px-2 py-0.5 text-[11px] font-bold",
+                      "rounded-full px-1.5 py-0.5 text-[10px] font-bold sm:px-2 sm:text-[11px]",
                       active ? "bg-black/20 text-black" : "bg-white/10 text-white/80"
                     )}
                   >

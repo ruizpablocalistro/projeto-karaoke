@@ -33,7 +33,7 @@ export function InstagramSection({
       className="bg-[#000000] px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-[2.25rem] border border-white/10 bg-[#0A0A0A] p-7 sm:p-12">
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0A0A0A] p-5 sm:rounded-[2.25rem] sm:p-10 lg:p-12">
           {/* Ambient Instagram Neon Backglow */}
           <div
             aria-hidden="true"
@@ -65,9 +65,9 @@ export function InstagramSection({
               </p>
             </BlurFocusReveal>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <MagneticButton>
-                <Button asChild variant="gold" size="lg" className="shrink-0">
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+              <MagneticButton className="w-full sm:w-auto">
+                <Button asChild variant="gold" size="lg" className="w-full shrink-0 sm:w-auto">
                   <a
                     href={links.instagram}
                     target="_blank"
@@ -80,8 +80,8 @@ export function InstagramSection({
                 </Button>
               </MagneticButton>
 
-              <MagneticButton>
-                <Button asChild variant="outline" size="lg" className="shrink-0 px-5">
+              <MagneticButton className="w-full sm:w-auto">
+                <Button asChild variant="outline" size="lg" className="w-full shrink-0 px-5 sm:w-auto">
                   <a
                     href={links.facebook}
                     target="_blank"

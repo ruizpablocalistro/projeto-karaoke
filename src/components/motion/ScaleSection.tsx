@@ -35,7 +35,7 @@ export function ScaleSection({
     <section
       id={id}
       ref={ref}
-      className={cn("relative overflow-hidden py-24 sm:py-32", className)}
+      className={cn("relative overflow-hidden py-16 sm:py-24 lg:py-28", className)}
     >
       {/* Dynamic Ambient Section Glow */}
       <motion.div

@@ -62,11 +62,11 @@ export function CinemaSection({ videos }: CinemaSectionProps) {
         </BlurFocusReveal>
 
         {/* Tab Switcher */}
-        <BlurFocusReveal delay={0.1} className="mt-10 flex justify-center">
+        <BlurFocusReveal delay={0.1} className="mt-8 flex justify-center sm:mt-10">
           <div
             role="tablist"
             aria-label="Selecionar vídeo para assistir"
-            className="inline-flex rounded-full border border-white/12 bg-[#111111]/90 p-1.5 backdrop-blur-xl"
+            className="inline-flex w-full max-w-md justify-center rounded-full border border-white/12 bg-[#111111]/90 p-1 backdrop-blur-xl sm:w-auto sm:max-w-none sm:p-1.5"
           >
             {(["trailer", "fullFilm"] as const).map((key) => {
               const active = activeTab === key;
@@ -78,7 +78,7 @@ export function CinemaSection({ videos }: CinemaSectionProps) {
                   aria-selected={active}
                   onClick={() => handleSwitch(key)}
                   className={cn(
-                    "relative rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition-all sm:px-7 sm:text-sm cursor-pointer",
+                    "relative flex-1 rounded-full px-3.5 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-all sm:flex-none sm:px-7 sm:text-sm sm:tracking-[0.16em] cursor-pointer",
                     active ? "text-black" : "text-[#E2E2E2]/75 hover:text-white"
                   )}
                 >
@@ -89,9 +89,11 @@ export function CinemaSection({ videos }: CinemaSectionProps) {
                       className="absolute inset-0 rounded-full bg-gradient-to-r from-[#FFC400] to-[#FFD700] shadow-[0_0_24px_rgba(255,196,0,0.45)]"
                     />
                   )}
-                  <span className="relative z-10 flex items-center gap-2">
-                    <Play className="h-3.5 w-3.5 fill-current" />
-                    {key === "trailer" ? "Trailer Oficial" : "Filme Completo"}
+                  <span className="relative z-10 flex items-center justify-center gap-1.5 sm:gap-2">
+                    <Play className="h-3.5 w-3.5 shrink-0 fill-current" />
+                    <span className="truncate">
+                      {key === "trailer" ? "Trailer Oficial" : "Filme Completo"}
+                    </span>
                   </span>
                 </button>
               );
@@ -201,7 +203,7 @@ export function CinemaSection({ videos }: CinemaSectionProps) {
                     : "border-white/10 bg-[#0D0D0D]/80 hover:border-[#00E5FF]/45 hover:bg-[#0A1114]"
                 )}
               >
-                <div className="photo-surface relative h-20 w-32 shrink-0 overflow-hidden rounded-xl border border-white/10">
+                <div className="photo-surface relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-white/10 sm:h-20 sm:w-32">
                   <Image
                     src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
                     alt={video.title}

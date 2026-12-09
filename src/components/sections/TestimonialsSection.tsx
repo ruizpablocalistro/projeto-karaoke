@@ -111,7 +111,7 @@ export function TestimonialsSection({
                 key={item.id}
                 className="min-w-0 flex-[0_0_100%] pl-6 md:flex-[0_0_50%] lg:flex-[0_0_33.3333%]"
               >
-                <article className="glass-panel glass-panel-hover flex h-full flex-col justify-between rounded-3xl p-7">
+                <article className="glass-panel glass-panel-hover flex h-full flex-col justify-between rounded-3xl p-5 sm:p-7">
                   <div>
                     {/* Rating & Quote Icon */}
                     <div className="mb-6 flex items-center justify-between">

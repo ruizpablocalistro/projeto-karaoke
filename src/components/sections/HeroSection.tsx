@@ -38,7 +38,7 @@ export function HeroSection({
     <section
       id="inicio"
       ref={heroRef}
-      className="photo-surface relative flex min-h-screen w-full items-center overflow-hidden bg-black pt-28 pb-16 sm:pt-32"
+      className="photo-surface relative flex min-h-[92svh] w-full items-center overflow-hidden bg-black pt-24 pb-14 sm:min-h-screen sm:pt-32 sm:pb-16"
     >
       {/* Parallax Cinematic Stage Background */}
       <motion.div
@@ -124,7 +124,7 @@ export function HeroSection({
                 style={{ animationDelay: "0.15s" }}
               />
             </span>
-            <span className="font-sora text-[11px] font-medium uppercase tracking-[0.22em] text-[#E2E2E2]/90">
+            <span className="font-sora text-[10px] font-medium uppercase tracking-[0.16em] text-[#E2E2E2]/90 sm:text-[11px] sm:tracking-[0.22em]">
               Movimento Nacional • Longevidade Ativa &amp; Música
             </span>
           </motion.div>
@@ -195,14 +195,14 @@ export function HeroSection({
               delay: 0.86,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
           >
-            <MagneticButton>
+            <MagneticButton className="w-full sm:w-auto">
               <Button
                 asChild
                 variant="gold"
                 size="lg"
-                className="font-sora h-12 px-7 text-sm font-semibold tracking-tight sm:h-13 sm:text-base"
+                className="font-sora h-12 w-full px-7 text-sm font-semibold tracking-tight sm:h-13 sm:w-auto sm:text-base"
               >
                 <a href="#sobre">
                   Conheça o Projeto
@@ -211,13 +211,13 @@ export function HeroSection({
               </Button>
             </MagneticButton>
 
-            <MagneticButton>
+            <MagneticButton className="w-full sm:w-auto">
               <Button
                 type="button"
                 variant="outline"
                 size="lg"
                 onClick={onWatchTrailer}
-                className="font-sora h-12 border-white/20 bg-black/55 px-7 text-sm font-medium text-white hover:border-[#00E5FF] hover:bg-[#00E5FF]/15 sm:h-13 sm:text-base"
+                className="font-sora h-12 w-full border-white/20 bg-black/55 px-7 text-sm font-medium text-white hover:border-[#00E5FF] hover:bg-[#00E5FF]/15 sm:h-13 sm:w-auto sm:text-base"
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#00E5FF]/20 text-[#00E5FF] shadow-[0_0_16px_rgba(0,229,255,0.45)]">
                   <Play className="ml-0.5 h-3 w-3 fill-current" />

@@ -145,11 +145,11 @@ export function ContactSection({ socialLinks }: ContactSectionProps) {
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFC400]/12 text-[#FFC400]">
                   <Mail className="h-5 w-5" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-wider text-white/55">
                     E-mail Oficial
                   </p>
-                  <p className="text-sm font-semibold text-white">
+                  <p className="break-all text-sm font-semibold text-white">
                     {links.email}
                   </p>
                 </div>
@@ -225,7 +225,7 @@ export function ContactSection({ socialLinks }: ContactSectionProps) {
 
           {/* Right Form Column */}
           <BlurFocusReveal delay={0.12} className="lg:col-span-7">
-            <div className="glass-panel relative overflow-hidden rounded-[2rem] p-7 sm:p-10">
+            <div className="glass-panel relative overflow-hidden rounded-3xl p-5 sm:rounded-[2rem] sm:p-10">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#FFC400] via-[#FFD700] to-[#00E5FF]"
