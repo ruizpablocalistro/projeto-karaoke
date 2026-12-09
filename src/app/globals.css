@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Official Brand Colors */
+  --color-bg-primary: #000000;
+  --color-bg-premium: #080808;
+  --color-bg-surface: #111111;
+  --color-brand-gold: #FFC400;
+  --color-brand-gold-bright: #FFD700;
+  --color-brand-cyan: #00E5FF;
+  --color-brand-cyan-glow: #00CFFF;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #E2E2E2;
+
+  /* Official 3-Tier Typography System */
+  --font-display: var(--font-clash), var(--font-sora), system-ui, sans-serif;
+  --font-heading: var(--font-sora), var(--font-general), system-ui, sans-serif;
+  --font-sans: var(--font-general), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #000000;
+  --bg-premium: #080808;
+  --bg-surface: #111111;
+  --gold: #FFC400;
+  --gold-bright: #FFD700;
+  --cyan: #00E5FF;
+  --cyan-glow: #00CFFF;
+  --text-white: #FFFFFF;
+  --text-light: #E2E2E2;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #000000;
+  color: #FFFFFF;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: var(--font-general), system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01" on, "cv01" on;
+}
+
+/* Official Typographic Scale Utilities */
+.font-clash {
+  font-family: var(--font-clash), var(--font-sora), system-ui, sans-serif;
+}
+
+.font-sora {
+  font-family: var(--font-sora), var(--font-general), system-ui, sans-serif;
+}
+
+.font-general {
+  font-family: var(--font-general), system-ui, sans-serif;
+}
+
+.type-hero {
+  font-family: var(--font-clash), var(--font-sora), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.35rem, 4.4vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.type-section-title {
+  font-family: var(--font-sora), var(--font-general), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.85rem, 3.1vw, 2.95rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+
+.type-display-call {
+  font-family: var(--font-clash), var(--font-sora), system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.type-subtitle {
+  font-family: var(--font-sora), var(--font-general), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.type-body-lg {
+  font-family: var(--font-general), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.975rem, 1.08vw, 1.125rem);
+  line-height: 1.65;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FFC400 0%, #00E5FF 100%);
+  border-radius: 9999px;
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(255, 196, 0, 0.28);
+  color: #FFFFFF;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid #00E5FF;
+  outline-offset: 3px;
+}
+
+/* Seamless GPU-accelerated Infinite Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Animated Living Gradients */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-text {
+  background-size: 220% 220%;
+  animation: gradient-shift 7s ease-in-out infinite;
+}
+
+/* Stage Spotlight Sweep */
+@keyframes stage-beam-left {
+  0%, 100% {
+    transform: rotate(-22deg) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: rotate(-10deg) scale(1.08);
+    opacity: 0.55;
+  }
+}
+
+@keyframes stage-beam-right {
+  0%, 100% {
+    transform: rotate(22deg) scale(1);
+    opacity: 0.32;
+  }
+  50% {
+    transform: rotate(11deg) scale(1.06);
+    opacity: 0.52;
+  }
+}
+
+.animate-beam-left {
+  animation: stage-beam-left 10s ease-in-out infinite;
+}
+
+.animate-beam-right {
+  animation: stage-beam-right 12s ease-in-out infinite;
+}
+
+/* Equalizer Soundwave Bars */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 1.2s ease-in-out infinite;
+}
+
+/* Subtle Pulse Glow */
+@keyframes neon-breathe {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+
+.animate-neon-breathe {
+  animation: neon-breathe 6s ease-in-out infinite;
+}
+
+/* Glass Surface Utility */
+.glass-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(17, 17, 17, 0.84) 0%,
+    rgba(8, 8, 8, 0.92) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(255, 196, 0, 0.38);
+  box-shadow: 0 20px 50px -20px rgba(255, 196, 0, 0.18),
+    0 0 32px -12px rgba(0, 229, 255, 0.14);
+}
+
+/* Subtle Architectural Grid */
+.bg-stage-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* WhatsApp Pulsing Sonar Rings (Brand Gold & Neon Cyan) */
+@keyframes wa-pulse-gold {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes wa-pulse-cyan {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  75% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.animate-wa-pulse-gold {
+  animation: wa-pulse-gold 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-wa-pulse-cyan {
+  animation: wa-pulse-cyan 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s infinite;
+}
+
+/* Blinking Cursor for Scroll Typing */
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-gradient-text,
+  .animate-beam-left,
+  .animate-beam-right,
+  .animate-eq-bar,
+  .animate-neon-breathe,
+  .animate-wa-pulse-gold,
+  .animate-wa-pulse-cyan,
+  .animate-cursor-blink {
+    animation: none !important;
+  }
+}
